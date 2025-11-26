@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= pageTitle || '모시래학사 공간예약 시스템' %></title>
+    <link rel="stylesheet" href="/public/css/main.css" />
+    <% if (stylesheets) { stylesheets.forEach((href) => { %>
+    <link rel="stylesheet" href="<%= href %>" />
+    <% }); } %>
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="container">
+      <%- body %>
+    </main>
+    <%- include('../partials/footer') %>
+    <script src="/public/js/main.js" defer></script>
+    <% if (scripts) { scripts.forEach((src) => { %>
+    <script src="<%= src %>" defer></script>
+    <% }); } %>
+  </body>
+</html>

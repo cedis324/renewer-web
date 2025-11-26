@@ -1,0 +1,11 @@
+<section class="error error--500">
+  <h2>서버 오류가 발생했습니다.</h2>
+  <p>잠시 후 다시 시도하거나 관리자에게 문의해주세요.</p>
+  <% if (error) { %>
+  <details>
+    <summary>오류 상세</summary>
+    <pre><%= error.stack %></pre>
+  </details>
+  <% } %>
+  <a class="btn" href="/">메인으로 돌아가기</a>
+</section>
