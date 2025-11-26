@@ -1,0 +1,37 @@
+{
+  "name": "webapp",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "app.js",
+  "description": "Renewed Mosirae dormitory service with modular architecture and EJS views",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon --watch app.js --watch src app.js",
+    "lint": "eslint \"src/**/*.js\" app.js",
+    "format": "prettier --write \"src/**/*.js\" \"views/**/*.ejs\" app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
+    "connect-mongo": "^5.1.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.0.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "nodemon": "^3.1.11",
+    "prettier": "^3.6.2"
+  }
+}
