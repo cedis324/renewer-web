@@ -6,9 +6,9 @@
   "description": "Renewed Mosirae dormitory service with modular architecture and EJS views",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon --watch app.js --watch src app.js",
-    "lint": "eslint \"src/**/*.js\" app.js",
-    "format": "prettier --write \"src/**/*.js\" \"views/**/*.ejs\" app.js"
+    "dev": "nodemon --watch app.js --watch server.js --watch config --watch controllers --watch routes --watch services --watch models --watch middleware app.js",
+    "lint": "eslint \"{config,controllers,routes,services,models,middleware,utils}/**/*.js\" app.js server.js",
+    "format": "prettier --write --ignore-unknown \"{config,controllers,routes,services,models,middleware,utils}/**/*.js\" \"views/**/*.ejs\" app.js server.js"
   },
   "keywords": [],
   "author": "",

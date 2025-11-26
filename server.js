@@ -7,12 +7,13 @@ import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import methodOverride from 'method-override';
 import expressLayouts from 'express-ejs-layouts';
+import apiRouter from './routes/index.js';
 import { createSessionMiddleware } from './config/session.js';
 import { env } from './config/env.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const projectRoot = path.join(__dirname, '..');
+const projectRoot = __dirname;
 
 function charsetAwareHeaders(res, filePath) {
   if (filePath.endsWith('.css')) {
@@ -61,6 +62,12 @@ export default function createServer({ storageMode = 'memory' } = {}) {
     }),
   );
 
+  app.use('/api', apiRouter);
+
+  app.use('/api', (req, res) => {
+    res.status(404).json({ ok: false, message: '요청하신 API 경로를 찾을 수 없습니다.' });
+  });
+
   app.get('/health', (req, res) => {
     res.json({ status: 'ok', mode: app.locals.storageMode });
   });
@@ -80,7 +87,23 @@ export default function createServer({ storageMode = 'memory' } = {}) {
 
   app.use((err, req, res, _next) => {
     console.error(err);
-    res.status(500).render('errors/500', {
+    const statusCode = err.status || err.statusCode || 500;
+
+    if (req.originalUrl.startsWith('/api')) {
+      const payload = {
+        ok: false,
+        message: err.message || '서버 오류가 발생했습니다.',
+      };
+
+      if (env.nodeEnv === 'development' && err.stack) {
+        payload.stack = err.stack;
+      }
+
+      res.status(statusCode).json(payload);
+      return;
+    }
+
+    res.status(statusCode).render('errors/500', {
       pageTitle: '서버 오류',
       error: env.nodeEnv === 'development' ? err : null,
     });

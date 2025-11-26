@@ -1,6 +1,6 @@
-import { env } from './src/config/env.js';
-import { connectDatabase, getConnectionStatus } from './src/config/database.js';
-import createServer from './src/server.js';
+import { env } from './config/env.js';
+import { connectDatabase, getConnectionStatus } from './config/database.js';
+import createServer from './server.js';
 
 async function bootstrap() {
   const connectionResult = await connectDatabase();
