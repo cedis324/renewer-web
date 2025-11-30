@@ -7,6 +7,7 @@ import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import methodOverride from 'method-override';
 import expressLayouts from 'express-ejs-layouts';
+import pageRoutes from './routes/pageRoutes.js';
 import apiRouter from './routes/index.js';
 import { createSessionMiddleware } from './config/session.js';
 import { env } from './config/env.js';
@@ -62,6 +63,8 @@ export default function createServer({ storageMode = 'memory' } = {}) {
     }),
   );
 
+  app.use('/', pageRoutes);
+
   app.use('/api', apiRouter);
 
   app.use('/api', (req, res) => {
@@ -70,12 +73,6 @@ export default function createServer({ storageMode = 'memory' } = {}) {
 
   app.get('/health', (req, res) => {
     res.json({ status: 'ok', mode: app.locals.storageMode });
-  });
-
-  app.get('/', (req, res) => {
-    res.render('index', {
-      pageTitle: '모시래학사 공간예약 시스템',
-    });
   });
 
   app.use((req, res) => {

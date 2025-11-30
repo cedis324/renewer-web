@@ -9,9 +9,9 @@
     <link rel="stylesheet" href="<%= href %>" />
     <% }); } %>
   </head>
-  <body>
+  <body class="<%= bodyClass || '' %>">
     <%- include('../partials/header') %>
-    <main class="container">
+    <main class="<%= mainClass || 'container' %>">
       <%- body %>
     </main>
     <%- include('../partials/footer') %>

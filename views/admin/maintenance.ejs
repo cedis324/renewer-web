@@ -1,0 +1,43 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="mb-6 flex items-center justify-between">
+    <a href="/" class="text-blue-600 transition-colors hover:text-blue-500">← 메인으로</a>
+    <span class="text-sm font-semibold">🔧 민원 관리 (관리자)</span>
+  </div>
+
+  <div class="mx-auto mb-6 max-w-6xl rounded-lg bg-white p-6 shadow">
+    <h2 class="mb-4 text-lg font-bold">필터</h2>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-4 md:items-start">
+      <select id="filter-urgency" class="rounded border p-2">
+        <option value="">긴급도: 전체</option>
+        <option value="긴급">긴급</option>
+        <option value="보통">보통</option>
+        <option value="낮음">낮음</option>
+      </select>
+      <select id="filter-status" class="rounded border p-2">
+        <option value="">상태: 전체</option>
+        <option value="접수">접수</option>
+        <option value="처리중">처리중</option>
+        <option value="처리완료">처리완료</option>
+        <option value="반려">반려</option>
+      </select>
+      <button id="search-btn" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-500">
+        검색
+      </button>
+      <button id="export-btn" class="rounded bg-green-600 px-4 py-2 text-white hover:bg-green-500">
+        엑셀 다운로드
+      </button>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl rounded-lg bg-white shadow">
+    <div class="flex items-center justify-between border-b p-6">
+      <h2 class="text-xl font-bold">민원 목록</h2>
+      <span id="count" class="text-sm text-gray-500"></span>
+    </div>
+    <div class="p-6">
+      <div id="list" class="space-y-4">
+        <p class="py-8 text-center text-gray-500">검색 버튼을 클릭하세요</p>
+      </div>
+    </div>
+  </div>
+</div>
